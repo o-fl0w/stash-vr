@@ -26,7 +26,7 @@ func WriteJson(ctx context.Context, w http.ResponseWriter, data any) error {
 
 	log.Ctx(ctx).Trace().Str("length", byteCountDecimal(buf.Len())).Msg("About to write response")
 
-	w.Header().Add("Content-Type", "application/json")
+	w.Header().Add("Content-Type", "application/json; charset=utf-8")
 	w.Header().Add("Content-Length", strconv.Itoa(buf.Len()))
 
 	_, err = w.Write(buf.Bytes())
